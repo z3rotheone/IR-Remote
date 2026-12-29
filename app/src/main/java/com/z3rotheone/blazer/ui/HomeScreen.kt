@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -59,6 +60,9 @@ fun HomeScreen(
     onRename: (SavedRemote, String) -> Unit,
     onDelete: (SavedRemote) -> Unit,
 ) {
+    val context = LocalContext.current
+    // Which revision of the app this is, as on its release.
+    val version = remember { "v" + context.packageManager.getPackageInfo(context.packageName, 0).versionName }
     var renaming by remember { mutableStateOf<SavedRemote?>(null) }
     var deleting by remember { mutableStateOf<SavedRemote?>(null) }
 
@@ -74,7 +78,7 @@ fun HomeScreen(
                 "Blazer",
                 style = TextStyle(brush = Palette.accentGradient, fontSize = 40.sp, fontWeight = FontWeight.Bold),
             )
-            Text("IR remote", color = Palette.TextDim, fontSize = 15.sp)
+            Text("IR remote · $version", color = Palette.TextDim, fontSize = 15.sp)
             Spacer(Modifier.height(24.dp))
             if (!irAvailable) {
                 NoBlasterBanner()

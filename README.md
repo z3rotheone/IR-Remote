@@ -35,7 +35,7 @@ AC remotes send the whole state on every press. Blazer's AC remote has power, te
 
 ## Install
 
-Every push to `main` builds a new APK. Open **Releases** on this repo from your phone, download `Blazer.apk`, and open it. New versions install over the old one.
+Every push to `main` is a revision with its own version (`v1.0.3` = build 3). Open **Releases** on this repo from your phone, download the top one, `Blazer-v1.0.3.apk`, and open it. New versions install over the old one. The app shows its version on the home screen.
 
 ## Adding a brand
 

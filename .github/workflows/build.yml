@@ -25,18 +25,18 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --stacktrace
-          cp app/build/outputs/apk/release/app-release.apk Blazer.apk
+          cp app/build/outputs/apk/release/app-release.apk Blazer-v1.0.${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: Blazer
-          path: Blazer.apk
+          path: Blazer-v1.0.${{ github.run_number }}.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: Blazer v1.0.${{ github.run_number }}
-          body: Download **Blazer.apk** below and open it on your phone to install or update.
-          files: Blazer.apk
+          body: Download **Blazer-v1.0.${{ github.run_number }}.apk** below and open it on your phone to install or update.
+          files: Blazer-v1.0.${{ github.run_number }}.apk
           make_latest: true
